@@ -44,12 +44,13 @@ const STORY_LINES = [
 const STORY_WORD_COUNT = STORY_LINES.flat().length;
 
 function getVideoLayout(width, height) {
-  const isMobile = width < 768;
+  const isMobile =
+    typeof window !== "undefined" ? window.innerWidth < 768 : width < 768;
   const padding = isMobile ? 8 : 24;
 
   const startWidth = isMobile
     ? width
-    : clamp(150, width * 0.48, width - padding * 2);
+    : clamp(220, width * 0.48, width - padding * 2);
 
   const startHeight = isMobile
     ? height
@@ -175,7 +176,7 @@ export default function Hero({ config = heroConfig }) {
   const { w, h } = useElementSize(videoAreaRef);
 
   const layout = useMemo(
-    () => getVideoLayout(w || 700, h || 600),
+    () => getVideoLayout(w || 800, h || 600),
     [w, h]
   );
 
