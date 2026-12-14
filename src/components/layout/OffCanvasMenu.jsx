@@ -34,35 +34,41 @@ export default function OffCanvasMenu({ open, onClose }) {
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
-            className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col overflow-y-auto border-l border-line bg-surface p-8"
+            className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col overflow-y-auto border-l border-line bg-surface p-6 sm:p-8"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'tween', duration: 0.35 }}
           >
             <div className="flex items-center justify-between">
-              <Logo />
+              <div className="[&_img]:h-8 [&_img]:w-auto sm:[&_img]:h-10 [&_svg]:h-8 [&_svg]:w-auto sm:[&_svg]:h-10">
+                <Logo />
+              </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close menu"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-line transition hover:border-accent hover:text-accent"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-line transition active:scale-95 hover:border-accent hover:text-accent sm:h-11 sm:w-11"
               >
-                <X size={20} />
+                <X size={18} className="sm:h-5 sm:w-5" />
               </button>
             </div>
 
-            <p className="mt-10 font-display text-2xl text-white/90">Hello There!</p>
-            <p className="mt-2 text-muted">{site.tagline}</p>
+            <p className="mt-6 font-display text-lg font-medium text-white/90 sm:mt-10 sm:text-2xl">
+              Hello There!
+            </p>
+            <p className="mt-1 text-xs text-muted sm:mt-2 sm:text-base">
+              {site.tagline}
+            </p>
 
-            <nav className="mt-10 flex flex-col gap-1" aria-label="Menu">
+            <nav className="mt-6 flex flex-col sm:mt-10 sm:gap-1" aria-label="Menu">
               {[{ label: 'Home', to: '/' }, ...navLinks, { label: 'Contact', to: '/contact' }].map(
                 (link) => (
                   <Link
                     key={link.to}
                     to={link.to}
                     onClick={onClose}
-                    className="border-b border-line py-4 font-display text-3xl font-medium transition hover:pl-2 hover:text-accent"
+                    className="border-b border-line py-3 font-display text-xl font-medium transition hover:pl-2 hover:text-accent sm:py-4 sm:text-3xl"
                   >
                     {link.label}
                   </Link>
@@ -70,30 +76,33 @@ export default function OffCanvasMenu({ open, onClose }) {
               )}
             </nav>
 
-            <div className="mt-auto pt-10">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+            <div className="mt-auto pt-8 sm:pt-10">
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.25em] text-accent sm:text-xs">
                 Information
               </h3>
-              <a href={`mailto:${site.email}`} className="mt-3 block text-white/90 hover:text-accent">
+              <a
+                href={`mailto:${site.email}`}
+                className="mt-2 block text-sm text-white/90 hover:text-accent sm:mt-3 sm:text-base"
+              >
                 {site.email}
               </a>
-              <p className="mt-1 text-muted">{site.location}</p>
+              <p className="mt-1 text-xs text-muted sm:text-base">{site.location}</p>
 
-              <h3 className="mt-8 text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+              {/* <h3 className="mt-6 text-[11px] font-semibold uppercase tracking-[0.25em] text-accent sm:mt-8 sm:text-xs">
                 Follow Us
               </h3>
-              <div className="mt-3 flex gap-3">
+              <div className="mt-2.5 flex gap-2.5 sm:mt-3 sm:gap-3">
                 {site.socials.map(({ label, href, icon: Icon }) => (
                   <a
                     key={label}
                     href={href}
                     aria-label={label}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-line transition hover:border-accent hover:text-accent"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-line transition hover:border-accent hover:text-accent sm:h-10 sm:w-10"
                   >
-                    <Icon size={18} />
+                    <Icon size={16} className="sm:h-[18px] sm:w-[18px]" />
                   </a>
                 ))}
-              </div>
+              </div> */}
             </div>
           </motion.aside>
         </>

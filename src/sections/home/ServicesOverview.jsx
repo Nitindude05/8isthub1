@@ -1,4 +1,5 @@
 import { ArrowUpRight, CornerDownRight, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 import { services } from "@/data/services";
 
 const themeMap = {
@@ -43,21 +44,21 @@ function ServiceCard({ service, index }) {
             index % 2 !== 0 ? "md:flex-row-reverse" : "md:flex-row"
           }`}
         >
-          {/* Image Wrapper: extra top padding on mobile (pt-6 sm:pt-7) + object-top so top graphic text isn't clipped */}
+          {/* Image Wrapper: aspect-[4/3] + object-cover object-center fills the frame edge-to-edge and trims only slightly from top & bottom */}
           <div className="relative w-full px-4 pt-6 pb-0 sm:px-5 sm:pt-7 md:w-1/2 md:p-6">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl sm:aspect-[16/9] md:aspect-auto md:h-full md:min-h-[490px] md:rounded-2xl">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl sm:aspect-[16/11] md:aspect-auto md:h-full md:min-h-[490px] md:rounded-2xl">
               <img
                 src={service.image}
                 alt={service.imageAlt}
                 loading={index === 0 ? "eager" : "lazy"}
-                className="h-full w-full object-cover object-top transition-transform duration-700 md:object-center md:hover:scale-105"
+                className="h-full w-full object-cover object-center transition-transform duration-700 md:hover:scale-105"
               />
               <div className="pointer-events-none absolute inset-0 bg-black/10" />
             </div>
           </div>
 
           {/* Content Wrapper */}
-          <div className="flex w-full flex-col justify-center p-5 pt-5 sm:p-6 md:w-1/2 md:p-12 lg:p-16">
+          <div className="flex w-full flex-col justify-center p-5 pt-6 sm:p-6 md:w-1/2 md:p-12 lg:p-16">
             <h3 className="max-w-lg text-[28px] font-semibold leading-[1.1] tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
               {service.title}
             </h3>
@@ -84,8 +85,8 @@ function ServiceCard({ service, index }) {
             </ul>
 
             <div className="mt-6 sm:mt-9">
-              <a
-                href={service.link}
+              <Link
+                to="/contact"
                 className={`group inline-flex w-full items-center justify-center gap-3 rounded-full px-6 py-3.5 text-xs font-semibold transition-all duration-300 active:scale-[0.98] sm:w-auto sm:justify-start sm:gap-5 md:hover:gap-8 ${theme.button}`}
               >
                 <span>{service.cta}</span>
@@ -93,7 +94,7 @@ function ServiceCard({ service, index }) {
                   size={16}
                   className="shrink-0 transition-transform duration-300 md:group-hover:rotate-45"
                 />
-              </a>
+              </Link>
             </div>
           </div>
         </div>

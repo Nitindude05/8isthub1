@@ -1,6 +1,7 @@
 /**
  * Speed — 8ist Hub home page section
  */
+import { Link } from "react-router-dom";
 
 const iconProps = {
   viewBox: "0 0 24 24",
@@ -164,8 +165,8 @@ export default function Speed({ ctaHref = "/about" }) {
             shipping fast and communicating clearly.
           </p>
 
-          <a
-            href={ctaHref}
+          <Link
+            to={ctaHref}
             className="group mt-7 inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#fdf3ee] px-6 py-3.5 text-sm font-semibold text-[#0c0c0c] transition-transform duration-300 active:scale-[0.98] sm:mt-9 sm:w-auto sm:justify-start sm:text-[15px] md:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E63922] motion-reduce:transition-none"
           >
             More about 8ist Hub
@@ -181,7 +182,7 @@ export default function Speed({ ctaHref = "/about" }) {
             >
               <path d="M4 12L12 4M5.5 4H12v6.5" />
             </svg>
-          </a>
+          </Link>
         </div>
 
         {/* Mobile / Small Tablet (< 768px): crisp 2x2 grid with subtle tilt */}

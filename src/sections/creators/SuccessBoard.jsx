@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   ChevronLeft,
   ChevronRight,
@@ -13,11 +14,18 @@ import {
   successBoardStats,
 } from "@/data/successBoard";
 
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return `${mins}:${secs.toString().padStart(2, "0")}`;
+}
+
 /**
-- Performant video tile:
-- - Plays muted & looped automatically while visible in viewport (IntersectionObserver)
-- - Desktop (>= 1024px): Unmutes & scales smoothly on hover/click
-- - Mobile (< 1024px): Opens the full-screen video player modal on tap
+ * Performant video tile:
+ * - Plays muted & looped automatically while visible in viewport (IntersectionObserver)
+ * - Desktop (>= 1024px): Unmutes & scales smoothly on hover/click
+ * - Mobile (< 1024px): Opens the full-screen video player modal on tap
  */
 function VideoTile({ item, isVisible, onMobileSelect }) {
   const videoRef = useRef(null);
@@ -176,12 +184,15 @@ function BoardStat({ stat }) {
 }
 
 /**
-- Mobile Video Player Modal (opens only when tapping a video tile on < 1024px)
+ * Mobile Video Player Modal (opens only when tapping a video tile on < 1024px)
  */
 function MobileBoardVideoPlayer({ videos, activeIndex, onClose, onChangeIndex }) {
   const videoRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [isSeeking, setIsSeeking] = useState(false);
 
   const item = videos[activeIndex];
 
@@ -208,6 +219,8 @@ function MobileBoardVideoPlayer({ videos, activeIndex, onClose, onChangeIndex })
     const video = videoRef.current;
     if (!video) return;
 
+    setCurrentTime(0);
+    setDuration(0);
     video.currentTime = 0;
     video.muted = isMuted;
     video
@@ -240,6 +253,17 @@ function MobileBoardVideoPlayer({ videos, activeIndex, onClose, onChangeIndex })
     video.muted = !video.muted;
     setIsMuted(video.muted);
   };
+
+  const handleSeekChange = (e) => {
+    const nextTime = Number(e.target.value);
+    setCurrentTime(nextTime);
+    if (videoRef.current) {
+      videoRef.current.currentTime = nextTime;
+    }
+  };
+
+  const progressPercent =
+    duration > 0 ? Math.min(100, Math.max(0, (currentTime / duration) * 100)) : 0;
 
   if (!item) return null;
 
@@ -275,6 +299,14 @@ function MobileBoardVideoPlayer({ videos, activeIndex, onClose, onChangeIndex })
             playsInline
             loop
             onClick={togglePlay}
+            onLoadedMetadata={(e) => {
+              setDuration(e.currentTarget.duration || 0);
+            }}
+            onTimeUpdate={(e) => {
+              if (!isSeeking) {
+                setCurrentTime(e.currentTarget.currentTime || 0);
+              }
+            }}
             className="h-full w-full cursor-pointer object-contain"
           />
 
@@ -326,12 +358,51 @@ function MobileBoardVideoPlayer({ videos, activeIndex, onClose, onChangeIndex })
             </>
           )}
 
-          {/* Bottom Gradient & Creator Name Overlay */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/90 via-black/45 to-transparent" />
-          <div className="pointer-events-none absolute bottom-3.5 left-4 right-4 z-10">
-            <h3 className="truncate text-lg font-bold tracking-tight text-white">
-              {title}
-            </h3>
+          {/* Bottom Gradient, Title & Interactive Video Scrubber / Timestamp */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/95 via-black/55 to-transparent" />
+          <div className="absolute bottom-3 left-4 right-4 z-20">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <h3 className="truncate text-base font-bold tracking-tight text-white">
+                {title}
+              </h3>
+              <span className="shrink-0 font-mono text-[11px] font-medium tabular-nums text-white/85">
+                {formatTime(currentTime)} / {formatTime(duration)}
+              </span>
+            </div>
+
+            {/* Interactive Timeline Scrubber */}
+            <div className="relative flex h-5 w-full items-center">
+              {/* Visual Track */}
+              <div className="pointer-events-none relative h-1.5 w-full overflow-hidden rounded-full bg-white/25 backdrop-blur-sm">
+                <div
+                  style={{ width: `${progressPercent}%` }}
+                  className="h-full rounded-full bg-[#E63922] transition-[width] duration-75"
+                />
+              </div>
+
+              {/* Draggable Marker Thumb */}
+              <div
+                style={{ left: `${progressPercent}%` }}
+                className={`pointer-events-none absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#E63922] shadow-md transition-transform ${
+                  isSeeking ? "scale-125" : "scale-100"
+                }`}
+              />
+
+              {/* Accessible Range Input Overlay */}
+              <input
+                type="range"
+                min={0}
+                max={duration || 0}
+                step={0.05}
+                value={currentTime}
+                aria-label="Seek video timeline"
+                onPointerDown={() => setIsSeeking(true)}
+                onPointerUp={() => setIsSeeking(false)}
+                onPointerCancel={() => setIsSeeking(false)}
+                onChange={handleSeekChange}
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+              />
+            </div>
           </div>
         </div>
 
@@ -340,12 +411,12 @@ function MobileBoardVideoPlayer({ videos, activeIndex, onClose, onChangeIndex })
           <span className="text-xs font-medium text-white/60">
             {activeIndex + 1} of {videos.length}
           </span>
-          <a
-            href={item.ctaHref || "/contact"}
+          <Link
+            to={item.ctaHref || "/contact"}
             className="inline-flex items-center justify-center rounded-full bg-[#E63922] px-5 py-2 text-xs font-semibold text-white transition active:scale-95"
           >
             Start a Campaign
-          </a>
+          </Link>
         </div>
       </div>
     </div>
