@@ -37,7 +37,7 @@ export const creatorVideos = [
   },
   {
     id: 6,
-    creator: "Creator 06",
+    creator: "Harman",
     videoUrl:
       "https://res.cloudinary.com/kkhpperw/video/upload/v1797151473/nirbhau.mp4",
     poster: "/images/posters/neha-2.jpg",
@@ -51,7 +51,7 @@ export const creatorVideos = [
   },
   {
     id: 8,
-    creator: "Creator 08",
+    creator: "Kuro India",
     videoUrl:
       "https://res.cloudinary.com/kkhpperw/video/upload/v1797151206/Kuro-india.mp4",
     poster: "/images/posters/neha-2.jpg",
