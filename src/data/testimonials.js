@@ -36,10 +36,24 @@ export const creatorVideos = [
     poster: "/images/posters/neha-2.jpg",
   },
   {
-    id: 8,
+    id: 6,
+    creator: "Creator 06",
+    videoUrl:
+      "https://res.cloudinary.com/kkhpperw/video/upload/v1797151473/nirbhau.mp4",
+    poster: "/images/posters/neha-2.jpg",
+  },
+  {
+    id: 7,
     creator: "Puma",
     videoUrl:
       "https://res.cloudinary.com/kkhpperw/video/upload/v1797151286/vd6s.mp4",
+    poster: "/images/posters/neha-2.jpg",
+  },
+  {
+    id: 8,
+    creator: "Creator 08",
+    videoUrl:
+      "https://res.cloudinary.com/kkhpperw/video/upload/v1797151206/Kuro-india.mp4",
     poster: "/images/posters/neha-2.jpg",
   },
   {

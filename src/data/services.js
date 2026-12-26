@@ -1,3 +1,4 @@
+
 export const services = [
   {
     id: 1,
@@ -5,8 +6,8 @@ export const services = [
     title: 'Creative Marketing',
     description:
       'We turn your brands ideas into content that people watch, share and remember, from the first script to the final report.',
-    image: '/images/creative-marketing.png',
-    imageAlt: 'Influencer Marketing illustration',
+    image: 'https://res.cloudinary.com/kkhpperw/image/upload/v1797707075/creative-marketing.png',
+    imageAlt: 'Creative Marketing',
     features: [
       'Organic Script Writing: hooks and stories that go viral',
       'Video Editing: premium edits that stop the scroll',
@@ -22,7 +23,7 @@ export const services = [
     title: 'Influencer Marketing',
     description:
       'We connect your brand with the right creators and manage everything, from finding them to delivering results.',
-    image: '/images/influencer-marketing.png',
+    image: 'https://res.cloudinary.com/kkhpperw/image/upload/v1797707075/influencer-marketing.png',
     imageAlt: 'Influencer Marketing',
     features: [
       'End-to-End Creator Partnerships: from outreach to delivery',
@@ -39,7 +40,7 @@ export const services = [
     title: 'Creative Direction',
     description:
       'We shape how your brand looks, sounds and sells, from the big idea to the final ad.',
-    image: '/images/creative-direction.png',
+    image: 'https://res.cloudinary.com/kkhpperw/image/upload/v1797707075/creative-direction.png',
     imageAlt: 'Creative Direction',
     features: [
       'Ad Scripts & Copywriting: words that convert',
@@ -56,7 +57,7 @@ export const services = [
     title: 'Celebrity Collaborations',
     description:
       'We bring your brand together with famous faces to build instant trust, reach and buzz.',
-    image: '/images/celebrity-option.png',
+    image: 'https://res.cloudinary.com/kkhpperw/image/upload/v1797707074/celebrity-option.png',
     imageAlt: 'Celebrity Collaborations',
     features: [
       'Celebrity Endorsements: star power for your brand',
@@ -73,7 +74,7 @@ export const services = [
     title: 'Website Production',
     description:
       'From idea to launch, we build websites that look great, load fast and get found on Google.',
-    image: '/images/website-production.png',
+    image: 'https://res.cloudinary.com/kkhpperw/image/upload/v1797707075/website-production.png',
     imageAlt: 'Website Production',
     features: [
       'End-to-End Production: from first idea to launch day',

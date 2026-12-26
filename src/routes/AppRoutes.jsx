@@ -3,7 +3,6 @@ import Layout from '@/components/layout/Layout';
 import Home from '@/pages/Home';
 import About from '@/pages/About';
 import Services from '@/pages/Services';
-import ServiceDetail from '@/pages/ServiceDetail';
 import CaseStudies from '@/pages/CaseStudies';
 import HowWeWork from '@/pages/HowWeWork';
 import Creators from '@/pages/Creators';
@@ -20,7 +19,7 @@ export default function AppRoutes() {
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
         <Route path="services" element={<Services />} />
-        <Route path="services/:slug" element={<ServiceDetail />} />
+        <Route path="services/:slug" element={<Services />} />
         {/* <Route path="case-studies" element={<CaseStudies />} /> */}
         <Route path="how-we-work" element={<HowWeWork />} />
         {/* <Route path="creators" element={<Creators />} /> */}

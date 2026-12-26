@@ -16,9 +16,9 @@ export const heroConfig = {
   ],
 
   video: {
-    src: "/video_main.mp4",
-    poster: "/poster.jpg",
-    alt: "8ist Hub creative production showreel",
+  src: "https://res.cloudinary.com/kkhpperw/video/upload/q_auto,f_auto/v1798295595/video_main.mp4",
+  poster: "/poster.jpg",
+  alt: "8ist Hub creative production showreel",
   },
 
   scroll: {

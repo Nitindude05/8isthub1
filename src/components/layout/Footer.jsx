@@ -6,6 +6,13 @@ import TechText from '@/components/common/TechText';
 import { services } from '@/data/services';
 import { site } from '@/data/site';
 
+const toSlug = (text = '') =>
+  text
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-');
+
 const companyLinks = [
   { label: 'Contact', to: '/contact' },
   { label: 'Terms of Use', to: '/terms-of-use' },
@@ -81,16 +88,21 @@ export default function Footer() {
                 </h3>
 
                 <ul className="mt-2.5 space-y-1.5 sm:mt-5 sm:space-y-3">
-                  {services.map((service, idx) => (
-                    <li key={service.slug ?? service.id ?? idx}>
-                      <Link
-                        to="/services"
-                        className="inline-block py-0.5 text-xs text-white/60 transition active:text-white hover:text-[#E63922] sm:text-sm"
-                      >
-                        {service.title}
-                      </Link>
-                    </li>
-                  ))}
+                  {services.map((service, idx) => {
+                    const serviceId =
+                      service.slug || toSlug(service.title) || service.id || idx;
+
+                    return (
+                      <li key={serviceId}>
+                        <Link
+                          to={`/services/${serviceId}`}
+                          className="inline-block py-0.5 text-xs text-white/60 transition active:text-white hover:text-[#E63922] sm:text-sm"
+                        >
+                          {service.title}
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
 

@@ -1,6 +1,14 @@
+import { useEffect } from "react";
 import { ArrowUpRight, CornerDownRight, Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { services } from "@/data/services";
+
+const toSlug = (text = "") =>
+  text
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/\s+/g, "-");
 
 const themeMap = {
   red: {
@@ -27,9 +35,11 @@ const themeMap = {
 
 function ServiceCard({ service, index }) {
   const theme = themeMap[service.theme] || themeMap.dark;
+  const serviceId = service.slug || toSlug(service.title) || service.id || index;
 
   return (
     <div
+      id={String(serviceId)}
       className="service-sticky-card sticky mb-6 md:mb-8"
       style={{
         "--card-index": index,
@@ -104,6 +114,44 @@ function ServiceCard({ service, index }) {
 }
 
 export default function ServicesShowcase() {
+  const { slug } = useParams();
+
+  useEffect(() => {
+    if (!slug) return;
+
+    const timer = setTimeout(() => {
+      const cards = Array.from(document.querySelectorAll(".service-sticky-card"));
+      const targetIndex = cards.findIndex((card) => card.id === slug);
+
+      if (targetIndex === -1) return;
+
+      const targetCard = cards[targetIndex];
+      const container = targetCard.parentElement;
+
+      // 1. Container's real starting Y position
+      const containerTop = container.getBoundingClientRect().top + window.scrollY;
+
+      // 2. Sum height + bottom margin of every card BEFORE the target
+      let offsetBeforeTarget = 0;
+      for (let i = 0; i < targetIndex; i++) {
+        const style = window.getComputedStyle(cards[i]);
+        const marginBottom = parseFloat(style.marginBottom) || 0;
+        offsetBeforeTarget += cards[i].offsetHeight + marginBottom;
+      }
+
+      // 3. Subtract the target card's sticky top offset so it sits cleanly below your navbar
+      const stickyTop = parseFloat(window.getComputedStyle(targetCard).top) || 88;
+      const finalY = containerTop + offsetBeforeTarget - stickyTop;
+
+      window.scrollTo({
+        top: Math.max(0, finalY),
+        behavior: "smooth",
+      });
+    }, 150);
+
+    return () => clearTimeout(timer);
+  }, [slug]);
+
   return (
     <section className="min-h-screen overflow-x-clip bg-[#FFF3EF] px-4 py-14 text-[#171717] sm:py-20 md:px-8 md:py-28">
       <style>{`
