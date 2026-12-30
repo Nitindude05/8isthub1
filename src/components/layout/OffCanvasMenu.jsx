@@ -61,20 +61,27 @@ export default function OffCanvasMenu({ open, onClose }) {
               {site.tagline}
             </p>
 
-            <nav className="mt-6 flex flex-col sm:mt-10 sm:gap-1" aria-label="Menu">
-              {[{ label: 'Home', to: '/' }, ...navLinks, { label: 'Contact', to: '/contact' }].map(
-                (link) => (
-                  <Link
-                    key={link.to}
-                    to={link.to}
-                    onClick={onClose}
-                    className="border-b border-line py-3 font-display text-xl font-medium transition hover:pl-2 hover:text-accent sm:py-4 sm:text-3xl"
-                  >
-                    {link.label}
-                  </Link>
-                ),
-              )}
+            
+            <nav
+              className="mt-6 flex flex-col sm:mt-10 sm:gap-1"
+              aria-label="Menu"
+            >
+              {[
+                { label: 'Home', to: '/' },
+                ...navLinks.filter((link) => link.to !== '/'),
+                { label: 'Contact', to: '/contact' },
+              ].map((link) => (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  onClick={onClose}
+                  className="border-b border-line py-3 font-display text-xl font-medium transition hover:pl-2 hover:text-accent sm:py-4 sm:text-3xl"
+                >
+                  {link.label}
+                </Link>
+              ))}
             </nav>
+
 
             <div className="mt-auto pt-8 sm:pt-10">
               <h3 className="text-[11px] font-semibold uppercase tracking-[0.25em] text-accent sm:text-xs">
